@@ -10,3 +10,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#292b30,transparent 40%),radia
 .check input[type=checkbox]{order:2;margin:0 0 0 auto;width:23px;height:23px}
 .check{gap:9px}
 .exercise .load{margin-left:41px;max-width:min(190px,calc(100% - 41px))}
+
+/* Detailed exercise artwork, kept within the existing row height. */
+.check .exercise-icon{width:42px;height:30px;flex:0 0 42px;object-fit:contain;mix-blend-mode:screen;filter:grayscale(1) brightness(1.25);border-radius:4px}
+.exercise .load{margin-left:51px;max-width:min(190px,calc(100% - 51px))}
