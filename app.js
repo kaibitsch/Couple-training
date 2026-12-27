@@ -1,24 +1,37 @@
-// Compact exercise pictograms. Decorative; not a substitute for form instruction.
+// Exercise artwork: CC0 Open Exercise Illustrations (AI-generated, not form-verified).
+const exerciseArt={
+ 'Supino reto com halteres':'dumbbell-chest-press',
+ 'Supino inclinado máquina':'plate-loaded-incline-chest-press',
+ 'Desenvolvimento com halteres':'overhead-press',
+ 'Elevação lateral':'lateral-raises',
+ 'Tríceps corda':'tricep-pushdowns',
+ 'Tríceps francês':'overhead-triceps-extension',
+ 'Cardio intervalado':'treadmill-run',
+ 'Caminhada de aquecimento':'treadmill-incline-walk',
+ 'Corrida contínua confortável':'treadmill-run',
+ 'Caminhada de finalização':'treadmill-incline-walk',
+ 'Puxada frontal':'lat-pulldown',
+ 'Remada baixa':'seated-cable-row',
+ 'Remada articulada':'machine-row',
+ 'Face pull':'face-pulls',
+ 'Rosca direta':'barbell-curl',
+ 'Rosca martelo':'hammer-curls',
+ 'Cardio leve':'treadmill-run',
+ '5 ciclos: 2 min moderado/forte + 2 min leve ou caminhada':'treadmill-run',
+ 'Agachamento hack':'hack-squat',
+ 'Leg press horizontal':'seated-leg-press',
+ 'Cadeira extensora':'leg-extension',
+ 'Mesa flexora':'leg-curl',
+ 'Cadeira abdutora':'hip-abduction-machine',
+ 'Panturrilha':'calf-raises',
+ 'Prancha abdominal':'plank',
+ 'Abdominal infra':'reverse-crunch',
+ 'Dead bug':'dead-bug'
+};
 function exerciseIcon(name){
- const n=name.toLowerCase();
- // Head, torso, arms and legs in a 48x40 viewBox.
- let head=[24,7], paths=['M24 12 L24 23','M24 15 L16 20 L12 14','M24 15 L32 20 L36 14','M24 23 L18 31 L16 37','M24 23 L30 31 L32 37'], gear='';
- if(n.includes('supino')){
- head=[9,23];paths=['M14 24 L27 24 L32 29','M32 29 L38 29 L40 36','M26 24 L30 31 L33 36','M18 23 L17 15 L18 9','M23 23 L24 15 L24 9'];
- gear='M5 29 L29 29 M9 29 L8 37 M26 29 L27 37 M12 8 L30 8 M13 5 L13 11 M29 5 L29 11';
- if(n.includes('inclinado')){head=[9,12];paths=['M13 15 L25 25 L32 28','M32 28 L38 29 L40 36','M25 25 L27 33 L30 37','M17 18 L19 11 L20 6','M22 22 L27 13 L28 7'];gear='M6 17 L20 31 L30 31 M10 22 L8 37 M27 31 L27 37 M15 5 L33 5 M16 2 L16 8 M32 2 L32 8';}
- }else if(n.includes('desenvolvimento')){head=[24,10];paths=['M24 15 L24 26','M24 17 L15 15 L15 5','M24 17 L33 15 L33 5','M24 26 L15 28 L15 37','M24 26 L33 28 L33 37'];gear='M11 4 L19 4 M29 4 L37 4 M13 29 L35 29 M23 29 L23 37';
- }else if(n.includes('lateral')){paths=['M24 12 L24 24','M24 15 L12 15 L5 15','M24 15 L36 15 L43 15','M24 24 L18 37','M24 24 L30 37'];gear='M4 11 L4 19 M44 11 L44 19';
- }else if(n.includes('tríceps')||n.includes('face pull')||n.includes('puxada')||n.includes('remada')){
- head=[20,8];paths=['M20 13 L20 25','M20 16 L29 19 L35 14','M20 16 L27 22 L35 17','M20 25 L15 37','M20 25 L26 37'];gear='M42 3 L42 37 M35 15 L42 8';
- if(n.includes('puxada')){paths=['M24 13 L24 25','M24 16 L15 11 L12 5','M24 16 L33 11 L36 5','M24 25 L16 29 L16 37','M24 25 L32 29 L32 37'];gear='M8 4 L40 4 M24 4 L24 1 M13 30 L35 30';}
- if(n.includes('francês')){paths=['M24 13 L24 25','M24 16 L16 10 L20 3','M24 16 L32 10 L28 3','M24 25 L18 37','M24 25 L30 37'];gear='M18 3 L30 3';}
- }else if(n.includes('rosca')){head=[23,7];paths=['M23 12 L23 24','M23 15 L16 23 L12 16','M23 15 L30 23 L34 16','M23 24 L17 37','M23 24 L29 37'];gear='M8 16 L16 16 M30 16 L38 16';
- }else if(n.includes('prancha')||n.includes('abdominal')||n.includes('dead bug')){head=[8,22];paths=['M13 24 L27 25 L39 32','M17 25 L14 34 L6 34','M27 25 L35 19 L41 22'];gear='M3 37 L45 37';
- }else if(n.includes('agachamento')||n.includes('leg press')||n.includes('cadeira')||n.includes('mesa')||n.includes('panturrilha')){head=[17,7];paths=['M18 12 L22 23 L33 25 L30 36','M22 23 L15 30 L19 37','M19 15 L29 19 L35 16'];gear='M9 3 L9 35 M9 29 L24 29';
- }else if(n.includes('corrida')||n.includes('caminhada')||n.includes('ciclos')||n.includes('cardio')){head=[26,6];paths=['M25 11 L20 23','M23 15 L15 18 L10 13','M23 15 L31 19 L37 13','M20 23 L12 29 L6 34','M20 23 L29 28 L34 36'];}
- const d=paths.join(' ');
- return '<svg class="exercise-icon" viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="'+head[0]+'" cy="'+head[1]+'" r="3.5" fill="currentColor" stroke="none"/><path d="'+d+'"/><path d="'+gear+'" stroke-width="1.5" opacity=".8"/></svg>';
+ const id=exerciseArt[name];
+ if(!id)return '';
+ return '<img class="exercise-icon" alt="" loading="lazy" decoding="async" src="https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/'+id+'/end.webp" onerror="this.style.visibility=\'hidden\'">';
 }
 const $=id=>document.getElementById(id), C=window.CONFIG, cloud=!!(C.url&&C.key), total=plan.reduce((s,d)=>s+d.items.length,0);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
