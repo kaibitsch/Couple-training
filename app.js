@@ -4,6 +4,7 @@ const exerciseArt={
  'Supino inclinado máquina':'plate-loaded-incline-chest-press',
  'Desenvolvimento com halteres':'overhead-press',
  'Elevação lateral':'lateral-raises',
+ 'Remada alta':'upright-row',
  'Tríceps corda':'tricep-pushdowns',
  'Tríceps francês':'overhead-triceps-extension',
  'Cardio intervalado':'treadmill-run',
